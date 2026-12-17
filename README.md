@@ -16,6 +16,14 @@ Owns remote workspace transport and lifecycle.
 - File synchronization and revision checks
 - Reconnect, cancellation and resource limits
 
+## Security and correctness requirements
+
+Authenticate endpoints, scope workspace access, validate host identity and fence stale sessions; do not silently reconnect to a different host.
+
+## Qualification criteria
+
+Test reconnect, unauthorized workspace access, interrupted file transfer and PTY cleanup. Record exact revisions, commands, platform and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Reconnect to a fixture workspace without losing session identity.
@@ -39,4 +47,4 @@ Local-first, model-independent, explicit permissions, bounded resources, recover
 
 ## Contributing
 
-Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately.
+Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately. Public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
