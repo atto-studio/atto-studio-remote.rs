@@ -4,7 +4,7 @@ Remote development daemon for [Atto Studio](https://github.com/atto-studio), a n
 
 ## Status
 
-> Status: local hardened scaffold of the remote development daemon model, with pinned host identity, CAS file sync and bounded PTY lifecycle. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold of the remote development daemon model, with pinned host identity, CAS file sync and bounded PTY lifecycle. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -39,14 +39,14 @@ cargo test --all-targets --all-features
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (13 passed, 0 failed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699908874 passed for revision `ff227c76654414e265d463caec81c989da6a58ba`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - The crate models the daemon protocol in-process; no real network listener, wire transport or remote deployment exists.
 - End-to-end remote IDE sessions and cross-host testing are NOT_EXECUTED.
-- Cross-platform and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 
 ## Scope and ownership
