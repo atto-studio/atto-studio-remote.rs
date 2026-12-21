@@ -1,0 +1,18 @@
+[package]
+name = "atto-studio-remote"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.78"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "deny"
