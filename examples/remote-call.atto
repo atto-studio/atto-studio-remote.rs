@@ -1,0 +1,33 @@
+// Illustrative sketch for atto-studio-remote.rs: how a remote
+// procedure call could be typed in Atto. Design goal, not yet
+// executable.
+
+define pub module remote as
+
+  // The failure taxonomy of a remote call: the same shape the Rust
+  // crates use (Denied / Conflict style errors), kept explicit.
+  define enum RemoteError as
+    Unreachable
+    Timeout
+    Rejected
+  end
+
+  define class RemoteCall as
+    string endpoint: ""
+    string method: ""
+  end
+
+  pub fnc classify(RemoteError err) -> string ::
+    return match err over
+      RemoteError.Unreachable -> "retry later"
+      RemoteError.Timeout     -> "retry with backoff"
+      RemoteError.Rejected    -> "fix the request"
+    end
+  end
+
+  // A call fails closed: it produces a Result, never a silent default.
+  pub fnc call(RemoteCall c) -> Result<string, RemoteError> ::
+    return Ok("placeholder")
+  end
+
+end

@@ -1,0 +1,9 @@
+[package]
+name = "atto-studio-remoters-contract"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "README contract tests for atto-studio-remote.rs."
+
+[workspace]
+resolver = "2"
