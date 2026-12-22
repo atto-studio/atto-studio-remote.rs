@@ -47,8 +47,12 @@ fn host_identity_requires_sufficient_material_and_pins_are_hex() {
     assert_eq!(HostPin::from_hex(&hex).expect("pin").to_hex(), hex);
     assert!(HostPin::from_hex("zz").is_err());
     assert!(HostPin::from_hex(&"a".repeat(62)).is_err());
-    assert!(identity.fingerprint().matches(&HostPin::from_hex(&hex).expect("pin")));
-    assert!(!identity.fingerprint().matches(&HostPin::from_hex(&"0".repeat(64)).expect("zero")));
+    assert!(identity
+        .fingerprint()
+        .matches(&HostPin::from_hex(&hex).expect("pin")));
+    assert!(!identity
+        .fingerprint()
+        .matches(&HostPin::from_hex(&"0".repeat(64)).expect("zero")));
 }
 
 #[test]
@@ -94,7 +98,9 @@ fn register_workspace_rejects_weak_tokens_and_duplicates() {
     let mut daemon = RemoteDaemon::new(host());
     let workspace = WorkspaceId::new("ws-1").expect("workspace");
     let root = temp_dir("weak");
-    assert!(daemon.register_workspace(workspace.clone(), &root, "short").is_err());
+    assert!(daemon
+        .register_workspace(workspace.clone(), &root, "short")
+        .is_err());
     daemon
         .register_workspace(workspace.clone(), &root, TOKEN)
         .expect("register");
