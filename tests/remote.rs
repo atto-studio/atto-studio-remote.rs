@@ -1,11 +1,16 @@
 //! Integration tests for the remote daemon: pinning, fencing, sync and PTYs.
 
+#[cfg(unix)]
+use atto_studio_remote::MAX_PTYS_PER_SESSION;
 use atto_studio_remote::{
     ConnectRequest, HostId, HostIdentity, HostPin, RemoteDaemon, RemoteError, SessionId,
-    SessionTicket, WorkspaceId, MAX_CHUNK_BYTES, MAX_PTYS_PER_SESSION,
+    SessionTicket, WorkspaceId, MAX_CHUNK_BYTES,
 };
 use sha2::{Digest, Sha256};
-use std::path::{Path, PathBuf};
+#[cfg(unix)]
+use std::path::Path;
+use std::path::PathBuf;
+#[cfg(unix)]
 use std::process::Command;
 
 const TOKEN_A: &str = "remote-token-a-0123456789";
