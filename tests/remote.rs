@@ -699,6 +699,7 @@ fn transfer_bounds_and_validation_fail_closed() {
     assert!(!root_a.join("x.bin").exists());
 }
 
+#[cfg(unix)]
 fn process_alive(pid: u32) -> bool {
     Command::new("ps")
         .args(["-p", &pid.to_string()])
@@ -707,6 +708,7 @@ fn process_alive(pid: u32) -> bool {
         .unwrap_or(false)
 }
 
+#[cfg(unix)]
 #[test]
 fn pty_lifecycle_is_bounded_and_processes_are_reaped() {
     let (mut daemon, _, _) = daemon("pty");
