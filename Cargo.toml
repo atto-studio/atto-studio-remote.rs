@@ -1,9 +1,19 @@
 [package]
-name = "atto-studio-remoters-contract"
+name = "atto-studio-remote"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.78"
 publish = false
-description = "README contract tests for atto-studio-remote.rs."
+license = "MIT"
 
-[workspace]
-resolver = "2"
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "deny"
